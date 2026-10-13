@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+sudo rmmod iwlmvm iwlwifi
+sleep 1
+modprobe iwlmvm
