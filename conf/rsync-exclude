@@ -1,5 +1,6 @@
 **/.cargo/
 **/.devenv/
+**/.rustup/toolchains/
 **/Steam/config/htmlcache/
 **/Steam/depotcache/
 **/Steam/logs/
