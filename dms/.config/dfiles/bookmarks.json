@@ -1,0 +1,65 @@
+{
+ "version": 2,
+ "bookmarks": [
+  {
+   "path": "recent:///",
+   "label": "recent",
+   "icon": ""
+  },
+  {
+   "path": "/home/user",
+   "label": "user",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Persistent/Documents",
+   "label": "Documents",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Downloads",
+   "label": "Downloads",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Persistent/Music",
+   "label": "Music",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Persistent/Videos",
+   "label": "Videos",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Persistent/shared",
+   "label": "shared",
+   "icon": ""
+  },
+  {
+   "path": "trash:///",
+   "label": "trash",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Persistent/Documents/Projects",
+   "label": "Projects",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Persistent/Pictures",
+   "label": "Pictures",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/Pictures/screenshots",
+   "label": "screenshots",
+   "icon": ""
+  },
+  {
+   "path": "/home/user/.dotfiles",
+   "label": ".dotfiles",
+   "icon": ""
+  }
+ ]
+}

@@ -51,10 +51,16 @@ hl.window_rule({
 })
 
 hl.window_rule({
-	name = "thunar",
-	match = { class = "(t|T)hunar" },
-	opacity = 0.8,
-	float = true,
+	name = "browser-no-auto-hdr",
+	match = { class = "^(chromium|chromium-browser|brave-origin)$" },
+	no_auto_hdr = true,
+})
+
+hl.window_rule({
+	name = "dfiles",
+	match = { class = "dev.duxlabs.files" },
+	-- opacity = 0.8,
+	-- float = true,
 })
 
 hl.window_rule({

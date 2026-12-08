@@ -4,7 +4,7 @@
 
 local mainMod = "SUPER"
 local terminal = "kitty"
-local fileManager = "thunar"
+local fileManager = "dfiles"
 local dic = "dms ipc call "
 local dsp = hl.dsp
 
