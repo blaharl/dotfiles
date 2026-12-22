@@ -2,7 +2,16 @@
 shopt -s globstar
 shopt -s dotglob
 
-stow -d /nix/persist/home/user/.dotfiles/ -t ~/ files atuin bat cava emacs fcitx5 keepassxc kitty lazygit lsd mpd mpv ncmpcpp nvim pypr qutebrowser rmpc sioyek starship tmux yazi --adopt
+dotfiles=/nix/persist/home/user/.dotfiles
+
+# Link the saved Fcitx config before starting the daemon.
+if stow -d "$dotfiles" -t "$HOME" fcitx5; then
+  fcitx5 -d -r
+fi
+
+for pkg in files atuin bat cava emacs keepassxc kitty lazygit lsd mpv ncmpcpp nvim pypr qutebrowser rmpc sioyek starship tmux yazi; do
+  [ -d "$dotfiles/$pkg" ] && stow -d "$dotfiles" -t "$HOME" "$pkg" --adopt
+done
 
 sleep 1
 mullvad connect
