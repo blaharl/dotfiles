@@ -14,9 +14,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("mpd")
 	hl.exec_cmd("mpDris2")
 	hl.exec_cmd("pypr")
-	-- ibus-daemon -drx
-	hl.exec_cmd("fcitx5 -d -r")
-	-- hl.exec_cmd("dms run")
 	hl.exec_cmd("emacs --daemon")
 end)
 
