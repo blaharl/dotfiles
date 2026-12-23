@@ -66,6 +66,12 @@ hl.device({
 	sensitivity = -0.5,
 })
 
+-- Swap Left Ctrl and Caps Lock only on the Actto keyboard.
+hl.device({
+	name = "beken-actto-kb-b606",
+	kb_options = "korean:ralt_hangul,korean:rctrl_hanja,ctrl:swapcaps",
+})
+
 -- This is an example Hyprland Lua config file.
 -- Refer to the wiki for more information.
 -- https://wiki.hypr.land/Configuring/Start/
