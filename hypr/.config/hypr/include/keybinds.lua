@@ -14,8 +14,6 @@ local closeWindowBind = hl.bind(mainMod .. " + Q", dsp.window.close())
 closeWindowBind:set_enabled(true)
 
 hl.bind(mainMod .. " + space", dsp.exec_cmd(dic .. "spotlight-bar toggle"))
-hl.bind("ALT + SHIFT + semicolon", dsp.exec_cmd(dic .. "lock lock"))
-hl.bind(mainMod .. " + CTRL + V", dsp.exec_cmd(dic .. "clipboard toggle"))
 hl.bind(mainMod .. " + M", dsp.exec_cmd(dic .. "processlist focusOrToggle")) -- TODO: float
 hl.bind(mainMod .. " + comma", dsp.exec_cmd(dic .. "settings focusOrToggle"))
 hl.bind(mainMod .. " + SHIFT + O", dsp.exec_cmd(dic .. "notifications toggle"))
@@ -48,8 +46,7 @@ hl.bind(mainMod .. " + down", dsp.focus({ direction = "down" }))
 -- hl.bind(mainMod .. " + Home", dsp.focus({ direction = "first" }))
 -- hl.bind(mainMod .. " + End", dsp.focus({ direction = "last" }))
 hl.bind(mainMod .. " + N", dsp.window.cycle_next())
--- TODO: cycle prev
--- hl.bind(mainMod .. " + SHIFT + Tab", dsp.window.cycle_next())
+hl.bind(mainMod .. " + SHIFT + N", dsp.window.cycle_next("p"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -81,26 +78,18 @@ hl.bind(mainMod .. " + mouse:273", dsp.window.resize(), { mouse = true })
 
 -- amixer set Master 5%+, 5%-, toggle
 -- dic audio increment 5, decrement 3, mute, micmute
-hl.bind(
-	"ALT + SHIFT + S",
-	dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"ALT + SHIFT + A",
-	dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"ALT + SHIFT + D",
-	dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"ALT + SHIFT + F",
-	dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
-	{ locked = true, repeating = true }
-)
+
+hl.bind("ALT + SHIFT + M", hl.dsp.submap("media"))
+
+hl.define_submap("media", function()
+	hl.bind("S", dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+	hl.bind("A", dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })
+	hl.bind("D", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"), { locked = true, repeating = true })
+	hl.bind("F", dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), { locked = true, repeating = true })
+
+	hl.bind("Escape", hl.dsp.submap("reset"))
+	hl.bind("catchall", hl.dsp.submap("reset"))
+end)
 
 hl.bind(
 	"XF86AudioRaiseVolume",
@@ -142,32 +131,58 @@ hl.bind("Print", dsp.exec_cmd("dms screenshot"))
 hl.bind("CTRL + Print", dsp.exec_cmd("dms screenshot full"))
 hl.bind("ALT + Print", dsp.exec_cmd("dms screenshot window"))
 
-hl.bind("ALT + SHIFT + 1", dsp.exec_cmd("dms screenshot"))
-hl.bind("ALT + SHIFT + 2", dsp.exec_cmd("bash ~/.dotfiles/scripts/ss.sh output"))
-hl.bind("ALT + SHIFT + 3", dsp.exec_cmd("bash ~/.dotfiles/scripts/ss.sh window-edit"))
-hl.bind("ALT + SHIFT + 4", dsp.exec_cmd("bash ~/.dotfiles/scripts/ss.sh region"))
-hl.bind("ALT + SHIFT + 5", dsp.exec_cmd("bash ~/.dotfiles/scripts/ss.sh region-edit"))
+local function exec_and_reset(arg)
+	return function()
+		hl.dispatch(dsp.exec_cmd(arg))
+		hl.dispatch(dsp.submap("reset"))
+	end
+end
+
+hl.bind("ALT + SHIFT + S", hl.dsp.submap("screenshot"))
+
+hl.define_submap("screenshot", "reset", function()
+	hl.bind("S", dsp.exec_cmd("dms screenshot"))
+	hl.bind("F", dsp.exec_cmd("dms screenshot full"))
+	hl.bind("W", dsp.exec_cmd("dms screenshot window"))
+
+	hl.bind("Escape", hl.dsp.submap("reset"))
+	hl.bind("catchall", hl.dsp.submap("reset"))
+end)
 
 -- # screenshot your desktop with selection
 -- # grim -l 0 -g "$(slurp)" - | wl-copy
 
 -- pyprland
-hl.bind("ALT + SHIFT + Escape", dsp.exec_cmd("pypr toggle_dpms"))
-hl.bind("ALT + SHIFT + Z", dsp.exec_cmd("pypr zoom"))
-hl.bind("ALT + SHIFT + O", dsp.exec_cmd("pypr shift_monitors +1"))
-hl.bind("ALT + SHIFT + X", dsp.exec_cmd("pypr expose"))
-hl.bind("ALT + SHIFT + period", dsp.exec_cmd("pypr change_workspace +1"))
-hl.bind("ALT + SHIFT + comma", dsp.exec_cmd("pypr change_workspace -1"))
+
+hl.bind("ALT + SHIFT + P", hl.dsp.submap("pypr"))
+
+hl.define_submap("pypr", function()
+	hl.bind("SHIFT + Escape", exec_and_reset("pypr toggle_dpms"))
+	hl.bind("Z", exec_and_reset("pypr zoom"))
+	hl.bind("X", exec_and_reset("pypr expose"))
+	hl.bind("O", dsp.exec_cmd("pypr shift_monitors +1"))
+	hl.bind("SHIFT + O", dsp.exec_cmd("pypr shift_monitors -1"))
+	hl.bind("period", dsp.exec_cmd("pypr change_workspace +1"))
+	hl.bind("comma", dsp.exec_cmd("pypr change_workspace -1"))
+	hl.bind("M", exec_and_reset("pypr toggle mpc"))
+	hl.bind("B", exec_and_reset("pypr toggle btop"))
+	hl.bind("V", exec_and_reset("pypr toggle volume"))
+
+	hl.bind("semicolon", exec_and_reset(dic .. "lock lock"))
+	hl.bind("P", exec_and_reset("passmenu"))
+	hl.bind(mainMod .. " + SHIFT + P", dsp.dpms())
+
+	hl.bind("Escape", hl.dsp.submap("reset"))
+	hl.bind("catchall", hl.dsp.submap("reset"))
+end)
+
+hl.bind("ALT + SHIFT + Escape", hl.dsp.submap("clean"))
+hl.define_submap("clean", function()
+	hl.bind("ALT + SHIFT + Escape", hl.dsp.submap("reset"))
+end)
+
 hl.bind("ALT + SHIFT + C", dsp.exec_cmd("pypr toggle term"))
-hl.bind("ALT + SHIFT + M", dsp.exec_cmd("pypr toggle mpc"))
-hl.bind("ALT + SHIFT + B", dsp.exec_cmd("pypr toggle btop"))
-hl.bind("ALT + SHIFT + V", dsp.exec_cmd("pypr toggle volume"))
-
-hl.bind(mainMod .. " + SHIFT + P", dsp.dpms())
-
-hl.bind("ALT + SHIFT + P", dsp.exec_cmd("passmenu"))
-
-hl.bind("ALT + SHIFT + E", dsp.exec_cmd("emacsclient -c -a \"emacs\""))
+hl.bind("ALT + SHIFT + E", dsp.exec_cmd('emacsclient -c -a "emacs"'))
 hl.bind("ALT + SHIFT + T", dsp.exec_cmd("~/.dotfiles/scripts/emacs_term.sh"))
 
 hl.bind("SHIFT + XF86MonBrightnessDown", dsp.exec_cmd("sleep 1 && hyprctl dispatch dpms off eDP-1"))
@@ -284,9 +299,3 @@ hl.bind("SHIFT + XF86MonBrightnessUp", dsp.exec_cmd("sleep 1 && hyprctl dispatch
 -- )
 -- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
 -- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
---
--- -- Requires playerctl
--- hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl next"), { locked = true })
--- hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind("XF86AudioPlay", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
--- hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
