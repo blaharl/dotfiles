@@ -193,6 +193,7 @@ history_filter = [
   "^y$",
   "^yazi$",
   "^ydl ",
+  "^ydla ",
   "^ydls ",
   "^yt-dlp ",
   "^z ",
